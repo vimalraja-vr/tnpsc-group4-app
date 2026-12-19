@@ -1,0 +1,188 @@
+// Economics — 5 Chapters × 25 Most-Wanted MCQs = 125 Questions
+(function () {
+  const mk = (cid, sub, arr) =>
+    arr.map(([difficulty, q, options, answer, explanation], i) => ({
+      id: `${cid}-${i + 1}`,
+      chapterId: cid,
+      subtopic: sub,
+      difficulty,
+      q,
+      options,
+      answer,
+      explanation
+    }));
+
+  const chapters = [
+    {
+      id: 'eco-7-9',
+      title: '7th & 9th Standard — Economics',
+      std: '7th',
+      questions: mk('eco-7-9', '7th & 9th Std Economics', [
+        ['Easy', 'Which of the following is a Direct Tax?', ['GST', 'Customs Duty', 'Income Tax', 'Excise Duty'], 2, 'The burden of Income Tax cannot be shifted to someone else.'],
+        ['Easy', 'On which date was Goods and Services Tax (GST) implemented in India?', ['1 April 2017', '1 July 2017', '1 January 2018', '1 July 2016'], 1, 'GST rolled out nationwide on 1 July 2017.'],
+        ['Easy', 'Which economist gave the famous four Canons of Taxation?', ['Keynes', 'Adam Smith', 'Alfred Marshall', 'Amartya Sen'], 1, 'Adam Smith listed Canon of Equality, Certainty, Convenience, and Economy.'],
+        ['Medium', 'A tax system where higher income earners pay a higher percentage of tax is called:', ['Regressive Tax', 'Proportional Tax', 'Progressive Tax', 'Flat Tax'], 2, 'Indian Income Tax follows a progressive slab system.'],
+        ['Easy', 'What are the four classical factors of production?', ['Land, Labour, Capital, Organization', 'Money, Land, Gold, Trade', 'Labour, Bank, Tax, Goods', 'Rent, Wage, Profit, Loss'], 0, 'Entrepreneurship/Organization combines Land, Labour, and Capital.'],
+        ['Easy', 'Which activity belongs to the Primary Sector?', ['Manufacturing', 'Banking', 'Agriculture & Fishing', 'Software IT'], 2, 'Primary sector extracts natural resources directly.'],
+        ['Easy', 'Which sector transforms raw materials into finished goods?', ['Primary', 'Secondary', 'Tertiary', 'Quaternary'], 1, 'Manufacturing and construction form the Secondary (Industrial) sector.'],
+        ['Medium', 'Who is the sole authority to issue currency notes (except ₹1 note) in India?', ['State Bank of India', 'Reserve Bank of India', 'Finance Ministry', 'SEBI'], 1, 'The ₹1 note and coins are issued by the Ministry of Finance.'],
+        ['Easy', 'Which system was used for trade before money was invented?', ['Plastic Money', 'Barter System', 'E-Banking', 'Credit System'], 1, 'Barter system relies on double coincidence of wants.'],
+        ['Easy', 'Who manages the monetary policy and acts as "Banker’s Bank" in India?', ['NABARD', 'RBI', 'SBI', 'IRDAI'], 1, 'RBI acts as lender of last resort and Banker’s Bank.'],
+        ['Medium', 'Which type of bank account earns the highest interest for long-term deposits?', ['Current Account', 'Savings Account', 'Fixed Deposit Account', 'Zero Balance Account'], 2, 'Fixed deposits lock funds for a tenure and pay higher interest.'],
+        ['Easy', 'What is the full form of ATM?', ['Any Time Money', 'Automated Teller Machine', 'Automatic Trade Machine', 'Auto Transfer Mode'], 1, 'ATM enables 24×7 cash withdrawal and banking services.'],
+        ['Medium', 'Which organization prints Indian bank notes in Nashik and Dewas?', ['SPMCIL', 'BRBNMPL', 'RBI Mint', 'SEBI'], 0, 'Security Printing and Minting Corporation of India Ltd operates presses at Nashik and Dewas.'],
+        ['Easy', 'The reward paid for the factor "Land" is:', ['Wage', 'Interest', 'Rent', 'Profit'], 2, 'Rent → Land, Wage → Labour, Interest → Capital, Profit → Organization.'],
+        ['Medium', 'Indirect taxes are generally considered:', ['Progressive', 'Regressive', 'Voluntary', 'Direct'], 1, 'Everyone pays the same tax rate on a good regardless of income level.'],
+        ['Easy', 'Which body recommends the distribution of taxes between Centre and States?', ['NITI Aayog', 'Finance Commission', 'RBI', 'Parliament'], 1, 'Constituted every 5 years under Article 280.'],
+        ['Medium', 'Black money mainly refers to:', ['Foreign currency', 'Income not reported for taxation', 'Digital money', 'Co-op loans'], 1, 'Unaccounted income held outside the formal tax system.'],
+        ['Easy', 'Self-Help Groups (SHGs) primarily promote:', ['Stock trading', 'Micro-savings & women empowerment', 'Heavy industry', 'Exports'], 1, 'SHGs empower rural women through collective savings and small loans.'],
+        ['Medium', 'Migration from rural to urban areas in Tamil Nadu is mainly driven by:', ['Climate', 'Employment & higher wages', 'Farming surplus', 'Tourism'], 1, 'Industrial and service jobs attract rural youth to cities.'],
+        ['Easy', 'The Indian rupee symbol (₹) was designed by:', ['Amartya Sen', 'D. Udaya Kumar', 'Raghuram Rajan', 'C. Rangarajan'], 1, 'D. Udaya Kumar (IIT Bombay alumnus from Tamil Nadu) designed ₹ in 2010.'],
+        ['Easy', 'Corporate Tax is levied on:', ['Individual salaries', 'Net profits of companies', 'Retail goods', 'Imported oil'], 1, 'Corporate Tax is a major direct tax source for the Union Government.'],
+        ['Medium', 'Which Constitutional Amendment enabled GST in India?', ['99th Amendment', '100th Amendment', '101st Amendment', '103rd Amendment'], 2, 'The 101st Amendment Act, 2016 created the GST Council (Article 279A).'],
+        ['Easy', 'Who chairs the GST Council of India?', ['Prime Minister', 'Union Finance Minister', 'RBI Governor', 'President'], 1, 'The Union Finance Minister chairs the GST Council with State Finance Ministers as members.'],
+        ['Medium', 'Which city hosts the headquarters of the Reserve Bank of India?', ['New Delhi', 'Mumbai', 'Kolkata', 'Chennai'], 1, 'Initially opened in Calcutta (1935), permanently moved to Mumbai in 1937.'],
+        ['Easy', 'Which tax is charged on the value of goods entering or leaving a country?', ['Excise Duty', 'Customs Duty', 'Stamp Duty', 'Wealth Tax'], 1, 'Customs Duty is an indirect tax on imports and exports.']
+      ])
+    },
+    {
+      id: 'eco-10',
+      title: '10th Standard — Economics',
+      std: '10th',
+      questions: mk('eco-10', '10th Std Economics', [
+        ['Easy', 'What does GDP stand for?', ['Gross Domestic Product', 'General Domestic Profit', 'Global Development Plan', 'Gross Development Price'], 0, 'GDP measures the total market value of final goods & services produced within a country in a year.'],
+        ['Medium', 'Which sector contributes the largest share to India’s GDP?', ['Primary', 'Secondary', 'Tertiary (Services)', 'Mining'], 2, 'Services contribute over half of India’s GDP.'],
+        ['Easy', 'How is Per Capita Income calculated?', ['GDP × Population', 'National Income ÷ Total Population', 'GNP − Taxes', 'Exports − Imports'], 1, 'Per capita income indicates average income per person.'],
+        ['Easy', 'Who calculates India’s GDP officially?', ['RBI', 'NSO (formerly CSO)', 'NITI Aayog', 'SEBI'], 1, 'National Statistical Office under MoSPI releases GDP estimates.'],
+        ['Medium', 'Which indicator combines Health, Education, and Standard of Living?', ['GDP', 'Human Development Index (HDI)', 'WPI', 'Gini Index'], 1, 'Published annually by UNDP.'],
+        ['Easy', 'Who is the Father of the Green Revolution in India?', ['Norman Borlaug', 'Dr. M. S. Swaminathan', 'Verghese Kurien', 'C. Subramaniam'], 1, 'Dr. M. S. Swaminathan introduced HYV seeds in India.'],
+        ['Easy', 'White Revolution (Operation Flood) is related to:', ['Fish', 'Milk & Dairy', 'Oilseeds', 'Wheat'], 1, 'Led by Dr. Verghese Kurien, founder of Amul.'],
+        ['Medium', 'Which state follows a Universal Public Distribution System (PDS)?', ['Gujarat', 'Tamil Nadu', 'Punjab', 'Bihar'], 1, 'Tamil Nadu covers all eligible cardholders without income targeting.'],
+        ['Easy', 'In which year did India introduce LPG (New Economic Policy) reforms?', ['1985', '1991', '1995', '2000'], 1, 'Liberalization, Privatization, and Globalization launched in 1991.'],
+        ['Easy', 'Where is the headquarters of the World Trade Organization (WTO)?', ['New York', 'Geneva', 'Paris', 'London'], 1, 'WTO replaced GATT on 1 January 1995.'],
+        ['Medium', 'Which city in Tamil Nadu is known as the "Knitwear Capital of India"?', ['Coimbatore', 'Tiruppur', 'Erode', 'Karur'], 1, 'Tiruppur is a global hub for cotton knitwear exports.'],
+        ['Easy', 'Which town in Tamil Nadu is famous for fireworks, safety matches, and printing?', ['Sivakasi', 'Hosur', 'Salem', 'Vellore'], 0, 'Sivakasi is popularly called "Kutty Japan".'],
+        ['Medium', 'Which city is called the "Leather City of India" in Tamil Nadu?', ['Ambur / Ranipet (Vellore belt)', 'Trichy', 'Thanjavur', 'Nagercoil'], 0, 'The Vellore–Ambur–Ranipet–Vaniyambadi belt accounts for major leather exports.'],
+        ['Easy', 'What does SEZ stand for?', ['Special Economic Zone', 'Small Enterprise Zone', 'State Export Zone', 'Social Energy Zone'], 0, 'SEZs offer tax incentives to promote exports and industrial investment.'],
+        ['Medium', 'What is the full form of TIDCO?', ['Tamil Nadu Industrial Development Corporation', 'Tamil Nadu Investment Development Council', 'Trade & Industry Development Corp', 'Tamil Nadu Infrastructure Dept'], 0, 'TIDCO promotes large and medium industrial ventures in Tamil Nadu.'],
+        ['Easy', 'Which agency develops industrial estates across Tamil Nadu (like Sriperumbudur & Oragadam)?', ['SIPCOT', 'NABARD', 'LIC', 'IRCTC'], 0, 'State Industries Promotion Corporation of Tamil Nadu (1971).'],
+        ['Medium', 'Which organization publishes the Multidimensional Poverty Index (MPI)?', ['UNDP & OPHI', 'WTO', 'IMF', 'UNESCO'], 0, 'Assesses health, education, and living standards beyond just income.'],
+        ['Easy', 'What is Buffer Stock?', ['Stock of gold', 'Food grains procured by FCI for emergencies', 'Bank reserves', 'Foreign exchange'], 1, 'Food Corporation of India (FCI) maintains buffer stocks of wheat and rice.'],
+        ['Medium', 'Minimum Support Price (MSP) is recommended by:', ['RBI', 'CACP', 'FCI', 'NABARD'], 1, 'Commission for Agricultural Costs and Prices (CACP) recommends MSP.'],
+        ['Easy', 'What is the full form of FDI?', ['Foreign Direct Investment', 'Fiscal Development Index', 'Federal Debt Instrument', 'Free Duty Import'], 0, 'FDI involves long-term equity investment by a foreign company.'],
+        ['Medium', 'Which index measures wholesale price inflation in India?', ['CPI', 'WPI', 'HDI', 'GNI'], 1, 'Wholesale Price Index tracks price changes at the wholesale level.'],
+        ['Easy', 'Blue Revolution is associated with:', ['Milk', 'Fisheries & Aquaculture', 'Eggs', 'Cotton'], 1, 'Boosted fish production and coastal livelihoods.'],
+        ['Medium', 'Which Act guarantees 100 days of rural wage employment per year?', ['NFSA 2013', 'MGNREGA 2005', 'RTI 2005', 'RTE 2009'], 1, 'Mahatma Gandhi National Rural Employment Guarantee Act, 2005.'],
+        ['Easy', 'Who authored the famous book "Wealth of Nations" (1776)?', ['Karl Marx', 'Adam Smith', 'Keynes', 'Marshall'], 1, 'Adam Smith is known as the Father of Modern Economics.'],
+        ['Medium', 'Gross National Happiness (GNH) was coined by which neighbouring country?', ['Nepal', 'Bhutan', 'Sri Lanka', 'Maldives'], 1, 'Bhutan uses GNH to measure collective well-being.']
+      ])
+    },
+    {
+      id: 'eco-11',
+      title: '11th Standard — Economics',
+      std: '11th',
+      questions: mk('eco-11', '11th Std Economics', [
+        ['Easy', 'Which Five-Year Plan focused on agriculture and community development (1951–56)?', ['First Plan', 'Second Plan', 'Third Plan', 'Fourth Plan'], 0, 'Based on the Harrod–Domar model.'],
+        ['Medium', 'The Second Five-Year Plan (1956–61) was based on which model?', ['Harrod–Domar', 'P. C. Mahalanobis Model', 'Gadgil Formula', 'Nehru-Gandhi Model'], 1, 'Focused on rapid heavy industrialization.'],
+        ['Easy', 'Which institution replaced the Planning Commission on 1 January 2015?', ['GST Council', 'NITI Aayog', 'Finance Commission', 'SEBI'], 1, 'National Institution for Transforming India.'],
+        ['Easy', 'Who is the ex-officio Chairperson of NITI Aayog?', ['President', 'Prime Minister', 'Finance Minister', 'RBI Governor'], 1, 'The PM chairs NITI Aayog’s Governing Council.'],
+        ['Medium', 'Which committee gave the famous slogan "Garibi Hatao" during which plan?', ['First Plan', 'Third Plan', 'Fifth Five-Year Plan', 'Seventh Plan'], 2, 'Fifth Plan (1974–79) emphasized poverty eradication.'],
+        ['Easy', 'What is the apex bank for agriculture and rural development in India?', ['SIDBI', 'NABARD', 'EXIM Bank', 'NHB'], 1, 'Established on 12 July 1982 (Sivaraman Committee).'],
+        ['Medium', 'Which bank focuses on financing Micro, Small, and Medium Enterprises (MSMEs)?', ['NABARD', 'SIDBI', 'IDBI', 'RBI'], 1, 'Small Industries Development Bank of India (1990), HQ Lucknow.'],
+        ['Easy', 'Who gave the concept of "Drain of Wealth" during British rule?', ['Dadabhai Naoroji', 'R. C. Dutt', 'Mahatma Gandhi', 'Ambedkar'], 0, 'Published in 1901.'],
+        ['Medium', 'What does "Disguised Unemployment" mean in rural agriculture?', ['Zero workers', 'Marginal productivity of extra workers is zero', 'Only seasonal work', 'Urban layoffs'], 1, 'More people work on land than actually required.'],
+        ['Easy', 'In which year did the Industrial Policy Resolution classify industries into Schedules A, B, and C?', ['1948', '1956', '1977', '1991'], 1, 'IPR 1956 is called the "Economic Constitution of India".'],
+        ['Medium', 'Who coined the concept of "PURA" (Providing Urban Amenities in Rural Areas)?', ['Amartya Sen', 'Dr. A. P. J. Abdul Kalam', 'Manmohan Singh', 'M. S. Swaminathan'], 1, 'Aimed at bridging the rural-urban divide.'],
+        ['Easy', 'Which Nobel laureate from India is famous for Welfare Economics & Capability Approach?', ['C. V. Raman', 'Amartya Sen', 'Abhijit Banerjee', 'Venkatraman'], 1, 'Amartya Sen won the 1998 Nobel Memorial Prize in Economic Sciences.'],
+        ['Medium', 'According to the 2011 Census, what was Tamil Nadu’s overall literacy rate?', ['74.04%', '80.09%', '85.20%', '93.91%'], 1, 'TN literacy stood at 80.09% (India average 74.04%).'],
+        ['Easy', 'Which Indian state has the highest number of operational factories?', ['Maharashtra', 'Gujarat', 'Tamil Nadu', 'Karnataka'], 2, 'Tamil Nadu leads India in total number of factories (ASI data).'],
+        ['Medium', 'What is the full form of SHG–Bank Linkage Programme pioneered by?', ['RBI', 'NABARD', 'SBI', 'LIC'], 1, 'NABARD launched SHG–Bank Linkage in 1992.'],
+        ['Easy', 'Regional Rural Banks (RRBs) were first established in which year?', ['1969', '1975', '1982', '1991'], 1, 'Started on 2 October 1975 (Narasimham Working Group).'],
+        ['Medium', 'Which Five-Year Plan was known as the "Rolling Plan" period (1978–80)?', ['Between 5th and 6th Plans', 'Between 2nd and 3rd', 'After 10th Plan', 'First Plan'], 0, 'Introduced briefly during the Janata Party government.'],
+        ['Easy', 'What is the term for selling government equity in public sector enterprises?', ['Nationalization', 'Disinvestment', 'Monetization', 'Inflation'], 1, 'Disinvestment raises fiscal revenue and improves efficiency.'],
+        ['Medium', 'Which city in Tamil Nadu is known as the "Manchester of South India"?', ['Madurai', 'Coimbatore', 'Salem', 'Trichy'], 1, 'Major textile and engineering cluster.'],
+        ['Easy', 'What is the "Pump City of India" located in Tamil Nadu?', ['Coimbatore', 'Erode', 'Karur', 'Hosur'], 0, 'Coimbatore manufactures nearly 40–50% of India’s wet grinders and motor pumps.'],
+        ['Medium', 'Which city is called the "Steel City of Tamil Nadu"?', ['Salem', 'Hosur', 'Dindigul', 'Madurai'], 0, 'Home to the Salem Steel Plant (SAIL).'],
+        ['Easy', 'Which town is known as the "Turmeric City" (Yellow City) of Tamil Nadu?', ['Erode', 'Thanjavur', 'Vellore', 'Cuddalore'], 0, 'Erode has a GI tag for its famous turmeric.'],
+        ['Medium', 'Which measure of inequality plots cumulative population vs cumulative income?', ['Phillips Curve', 'Lorenz Curve', 'Laffer Curve', 'Kuznets Curve'], 1, 'Used alongside the Gini Coefficient to measure inequality.'],
+        ['Hard', 'The "Laffer Curve" shows the relationship between:', ['Inflation & Unemployment', 'Tax Rates & Tax Revenue', 'GDP & Growth', 'Savings & Investment'], 1, 'Very high tax rates can eventually reduce total tax revenue.'],
+        ['Easy', 'What is the "Egg City" / "Transport City" of Tamil Nadu?', ['Namakkal', 'Trichy', 'Kancheepuram', 'Tirunelveli'], 0, 'Namakkal is famous for poultry and lorry body-building.']
+      ])
+    },
+    {
+      id: 'eco-12',
+      title: '12th Standard — Economics',
+      std: '12th',
+      questions: mk('eco-12', '12th Std Economics', [
+        ['Medium', 'NNP is calculated by subtracting what from GNP?', ['Subsidies', 'Depreciation', 'Indirect Taxes', 'Exports'], 1, 'NNP = GNP − Depreciation.'],
+        ['Easy', 'Who made the first attempt to estimate India’s National Income in 1867–68?', ['V. K. R. V. Rao', 'Dadabhai Naoroji', 'P. C. Mahalanobis', 'R. C. Dutt'], 1, 'Estimated per capita income at ₹20.'],
+        ['Medium', 'Who is the author of "The General Theory of Employment, Interest and Money" (1936)?', ['Adam Smith', 'J. M. Keynes', 'Milton Friedman', 'David Ricardo'], 1, 'Keynes founded modern Macroeconomics.'],
+        ['Easy', 'When was the Reserve Bank of India (RBI) established?', ['1 April 1935', '1 Jan 1949', '19 July 1969', '12 July 1982'], 0, 'Nationalized on 1 January 1949.'],
+        ['Medium', 'How many commercial banks were nationalized in India in July 1969?', ['6', '10', '14', '20'], 2, '14 banks in 1969, plus 6 more in 1980.'],
+        ['Easy', 'The interest rate at which RBI lends short-term funds to banks is:', ['Reverse Repo Rate', 'Repo Rate', 'CRR', 'SLR'], 1, 'Repo Rate is the key monetary policy tool.'],
+        ['Medium', 'What does CRR stand for?', ['Cash Reserve Ratio', 'Credit Reserve Rate', 'Central Repo Rate', 'Currency Risk Ratio'], 0, 'Minimum share of deposits banks must hold as cash with RBI.'],
+        ['Medium', 'What is the full form of SLR?', ['Statutory Liquidity Ratio', 'Standard Lending Rate', 'Savings Liquidity Reserve', 'State Loan Ratio'], 0, 'Share of deposits banks must maintain in liquid assets (cash/gold/govt bonds).'],
+        ['Hard', 'Simultaneous high inflation and high unemployment with stagnant growth is called:', ['Deflation', 'Stagflation', 'Reflation', 'Hyperinflation'], 1, 'Combination of stagnation + inflation.'],
+        ['Easy', 'In the Constitution, the Union Budget is officially termed as:', ['Fiscal Bill', 'Annual Financial Statement', 'Revenue Statement', 'Money Plan'], 1, 'Mentioned under Article 112.'],
+        ['Medium', 'Which Article provides for the Finance Commission every five years?', ['Article 110', 'Article 112', 'Article 280', 'Article 324'], 2, 'Handles vertical and horizontal tax devolution.'],
+        ['Medium', 'Fiscal Deficit equals:', ['Total Revenue − Total Expenditure', 'Total Expenditure − Total Receipts (excluding borrowings)', 'Tax Revenue − Subsidies', 'Imports − Exports'], 1, 'Indicates total borrowing requirement of the government.'],
+        ['Easy', 'Which two bodies are called the "Bretton Woods Twins"?', ['WHO & WTO', 'IMF & World Bank (IBRD)', 'UN & UNESCO', 'ADB & IMF'], 1, 'Established at the 1944 Bretton Woods Conference.'],
+        ['Easy', 'Where is the headquarters of the International Monetary Fund (IMF) and World Bank?', ['Geneva', 'Washington, D.C.', 'New York', 'Paris'], 1, 'Both are headquartered in Washington, D.C.'],
+        ['Medium', 'Where is the headquarters of the Asian Development Bank (ADB)?', ['Tokyo', 'Manila (Philippines)', 'Singapore', 'Bangkok'], 1, 'Founded in 1966 to support Asia-Pacific development.'],
+        ['Easy', 'What are the five member countries of original BRICS?', ['Brazil, Russia, India, China, South Africa', 'Britain, Russia, India, Canada, Spain', 'Belgium, Romania, Italy, China, Sweden', 'Brazil, Romania, India, Chile, Sudan'], 0, 'Founded to promote emerging market cooperation.'],
+        ['Medium', 'SAARC headquarters is located in which city?', ['New Delhi', 'Kathmandu (Nepal)', 'Dhaka', 'Colombo'], 1, 'Founded in Dhaka in 1985.'],
+        ['Medium', 'The "Phillips Curve" shows an inverse relationship between:', ['Inflation & Unemployment', 'Tax & Revenue', 'Imports & Exports', 'Rent & Profit'], 0, 'Lower unemployment tends to be associated with higher wage inflation.'],
+        ['Easy', 'Which type of inflation is mild and considered helpful for growth?', ['Hyperinflation', 'Creeping Inflation', 'Galloping Inflation', 'Stagflation'], 1, 'Low, predictable creeping inflation (around 2–3%).'],
+        ['Medium', 'Who is the "Lender of Last Resort" in India?', ['SBI', 'RBI', 'Finance Ministry', 'SEBI'], 1, 'RBI provides emergency liquidity to solvent banks.'],
+        ['Easy', 'Zero-Based Budgeting (ZBB) means:', ['No taxes', 'Every expense must be justified fresh from zero', 'Only previous year budget', 'No deficit'], 1, 'Pioneered by Peter Pyhrr.'],
+        ['Medium', 'What does FRBM Act (2003) stand for?', ['Fiscal Responsibility and Budget Management', 'Federal Reserve & Banking Monitor', 'Foreign Revenue & Bond Market', 'Financial Reform & Budget Act'], 0, 'Mandates fiscal discipline and deficit targets.'],
+        ['Easy', 'Which regulator oversees India’s stock markets (NSE/BSE)?', ['RBI', 'SEBI', 'IRDAI', 'PFRDA'], 1, 'Securities and Exchange Board of India (statutory in 1992).'],
+        ['Medium', 'What is the full form of BOP in International Economics?', ['Balance of Payments', 'Bank of Public', 'Bond Option Price', 'Board of Production'], 0, 'Records all economic transactions between residents and the rest of the world.'],
+        ['Easy', 'Who publishes the Human Development Report (HDR)?', ['World Bank', 'IMF', 'UNDP', 'WHO'], 2, 'United Nations Development Programme.']
+      ])
+    },
+    {
+      id: 'eco-ca',
+      title: 'Economics Current Affairs',
+      std: 'CA',
+      questions: mk('eco-ca', 'Economics Current Affairs', [
+        ['Easy', 'What is the national target year for India to become a "Viksit Bharat" (Developed Nation)?', ['2030', '2035', '2047', '2050'], 2, 'Marks 100 years of Indian Independence in 2047.'],
+        ['Easy', 'Tamil Nadu has set a goal to become what size economy by 2030?', ['$500 Billion', '$1 Trillion', '$2 Trillion', '$5 Trillion'], 1, 'TN targets a $1 Trillion GSDP by 2030.'],
+        ['Medium', 'What does UPI stand for in India’s digital payments ecosystem?', ['Unified Payments Interface', 'Universal Pay Index', 'Union Payment Integration', 'United Portal for India'], 0, 'Developed by NPCI (National Payments Corporation of India).'],
+        ['Easy', 'Which organization developed RuPay, IMPS, and UPI?', ['RBI', 'NPCI', 'SEBI', 'SBI'], 1, 'National Payments Corporation of India.'],
+        ['Medium', 'What is the primary inflation target range set for the RBI under the flexible inflation targeting framework?', ['2% ± 1%', '4% ± 2%', '6% ± 2%', '5% ± 1%'], 1, 'Targets 4% CPI inflation with a band of 2% to 6%.'],
+        ['Easy', 'Who chairs the Monetary Policy Committee (MPC) of India?', ['Finance Minister', 'RBI Governor', 'Prime Minister', 'Chief Economic Advisor'], 1, '6-member committee (3 RBI + 3 external) chaired by the RBI Governor.'],
+        ['Medium', 'What is India’s Central Bank Digital Currency (CBDC) popularly called?', ['e-Rupee (e₹)', 'DigiCoin', 'BharatPay', 'IndiDollar'], 0, 'Issued by RBI as digital legal tender.'],
+        ['Easy', 'Which scheme promotes collateral-free loans up to ₹10–20 lakh for micro enterprises?', ['PMJDY', 'PM MUDRA Yojana', 'PM KISAN', 'Atal Pension'], 1, 'Categories: Shishu, Kishore, Tarun (and Tarun Plus).'],
+        ['Easy', 'Under PM-KISAN, how much annual direct income support is given to eligible farmer families?', ['₹3,000', '₹6,000', '₹9,000', '₹12,000'], 1, 'Paid in three equal instalments of ₹2,000 each.'],
+        ['Medium', 'Which financial inclusion scheme provides zero-balance bank accounts with RuPay debit card?', ['PMJDY (Jan Dhan Yojana)', 'Sukanya Samriddhi', 'Stand-Up India', 'SVANidhi'], 0, 'Launched in August 2014.'],
+        ['Easy', 'What does PLI stand for in India’s manufacturing push?', ['Production Linked Incentive', 'Public Loan Index', 'Price Level Indicator', 'Private Liquidity Initiative'], 0, 'Boosts domestic manufacturing in electronics, autos, pharma, etc.'],
+        ['Medium', 'Which state leads India in electronics exports in recent years?', ['Karnataka', 'Tamil Nadu', 'Maharashtra', 'Gujarat'], 1, 'Tamil Nadu is India’s top electronics exporter.'],
+        ['Easy', 'What is the full form of MSME?', ['Micro, Small and Medium Enterprises', 'Macro, Small & Major Entities', 'Medium State Market Economy', 'Mini Sector Manufacturing Entity'], 0, 'Backbone of Indian employment and exports.'],
+        ['Medium', 'Which scheme supports street vendors with collateral-free working capital loans?', ['PM SVANidhi', 'PM Awas', 'PM Ujjwala', 'PM Fasal Bima'], 0, 'Launched during the COVID-19 recovery period.'],
+        ['Easy', 'Which body releases the annual Economic Survey of India?', ['RBI', 'Department of Economic Affairs (Finance Ministry)', 'NITI Aayog', 'CAG'], 1, 'Prepared under the guidance of the Chief Economic Advisor (CEA).'],
+        ['Medium', 'Which Finance Commission determines tax devolution for the period starting 2026–27?', ['14th FC', '15th FC', '16th Finance Commission', '17th FC'], 2, 'The 16th Finance Commission is chaired by Dr. Arvind Panagariya.'],
+        ['Easy', 'What does GSDP stand for?', ['Gross State Domestic Product', 'General Social Dev Plan', 'Global State Debt Price', 'Gross Service Duty Plan'], 0, 'State-level equivalent of GDP.'],
+        ['Medium', 'Which initiative connects India’s 1,000+ agricultural mandis on one online trading platform?', ['e-NAM', 'ONDC', 'GeM', 'DigiLocker'], 0, 'Electronic National Agriculture Market.'],
+        ['Easy', 'What is GeM (Government e-Marketplace)?', ['A tax portal', 'Online public procurement platform for govt departments', 'Banking app', 'Stock exchange'], 1, 'Improves transparency in government purchasing.'],
+        ['Medium', 'Which digital platform democratizes e-commerce across small retailers in India?', ['ONDC', 'UPI', 'FASTag', 'SWAYAM'], 0, 'Open Network for Digital Commerce.'],
+        ['Easy', 'What does Sovereign Gold Bond (SGB) represent?', ['Physical gold bar', 'Govt security denominated in grams of gold', 'Foreign currency', 'Equity share'], 1, 'Issued by RBI on behalf of the Government of India.'],
+        ['Medium', 'Which mission aims to make India a global hub for Green Hydrogen production?', ['National Green Hydrogen Mission', 'PM Surya Ghar', 'FAME India', 'UDAN'], 0, 'Supports clean energy transition and decarbonization.'],
+        ['Easy', 'PM Surya Ghar: Muft Bijli Yojana promotes:', ['Wind turbines', 'Rooftop solar panels for households', 'Hydro dams', 'Biogas'], 1, 'Targets free electricity units via subsidized rooftop solar.'],
+        ['Medium', 'What does "FAME India" scheme encourage?', ['Organic farming', 'Electric & hybrid vehicles (EVs)', 'Smart phones', 'Exports'], 1, 'Faster Adoption and Manufacturing of Electric Vehicles.'],
+        ['Easy', 'Which is the official portal for filing Income Tax Returns (ITR) in India?', ['incometax.gov.in', 'gst.gov.in', 'rbi.org.in', 'mca.gov.in'], 0, 'Managed by the Central Board of Direct Taxes (CBDT).']
+      ])
+    }
+  ];
+
+  window.TNPSC_QUIZZES = window.TNPSC_QUIZZES || {};
+  window.TNPSC_QUIZZES.economics = {
+    id: 'economics',
+    title: 'Economics (பொருளாதாரம்)',
+    subtitle: '5 Class Chapters × 25 Most-Wanted MCQs = 125 Questions',
+    icon: '📊',
+    color: '#059669',
+    chapters,
+    questions: chapters.flatMap((c) => c.questions)
+  };
+})();
