@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TNPSC Group 4 Learning & Quiz Portal with Foldable PDF Books, 120+ Topic-wise MCQs (20 per subject), Instant Explanations, Progress Tracking, and Mobile & Desktop Responsive Design." />
+  <title>TNPSC Group 4 — Learning Books &amp; Quiz Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+</head>
+<body>
+  <!-- Sticky Top Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <a href="#home" class="brand" data-nav="home">
+        <div class="brand-mark">📚</div>
+        <div class="brand-text">
+          <strong>TNPSC Group 4</strong>
+          <span>Learning Books &amp; Quiz Hub</span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <button class="nav-btn active" data-nav="home">🏠 Home</button>
+        <button class="nav-btn" data-nav="learn">📖 Foldable Books</button>
+        <button class="nav-btn" data-nav="quiz">📝 Topic Quizzes</button>
+        <button class="nav-btn" data-nav="progress">📊 Progress</button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="ta">தமிழ்</button>
+        </div>
+        <button class="icon-btn" id="themeToggle" title="Toggle Light / Dark Theme" aria-label="Toggle theme">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="app-main">
+    <!-- ==================== HOME VIEW ==================== -->
+    <section class="view active" id="view-home">
+      <div class="hero">
+        <div class="hero-content">
+          <div>
+            <div class="hero-badge">🎯 TNPSC Group IV Exam Prep • Bilingual Friendly</div>
+            <h1>Study Every PDF as Foldable Books. Master 25-Question Chapter Quizzes.</h1>
+            <p>All your verified Google Drive study folders organized cleanly by subject and class (6th–12th). Open PDFs directly inside the built-in reader, track completed lessons, and practice exam-ready MCQs one by one with instant explanations.</p>
+            <div class="hero-actions">
+              <button class="btn btn-white" data-nav="learn">📖 Open Foldable Books</button>
+              <button class="btn btn-glass" data-nav="quiz">⚡ Start 25-Q Chapter Quiz</button>
+            </div>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <div class="num" id="heroTotalSubjects">7</div>
+              <div class="lbl">Core Subjects</div>
+            </div>
+            <div class="hero-stat">
+              <div class="num" id="heroTotalPdfs">180</div>
+              <div class="lbl">Foldable PDFs &amp; Notes</div>
+            </div>
+            <div class="hero-stat">
+              <div class="num" id="heroTotalMcqs">1050</div>
+              <div class="lbl">Most-Wanted MCQs (25/ch)</div>
+            </div>
+            <div class="hero-stat">
+              <div class="num" id="heroOverallProgress">0%</div>
+              <div class="lbl">Reading Progress</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="notice-banner">
+        <span>⚠️</span>
+        <div>
+          <strong>Drive Link Check:</strong> 6 of your shared folders loaded successfully (Geography, Polity 35 lessons, INM, Economics, History &amp; Unit 5). The folder link <code>12-jgdA113GmLkaZvKbncgXkNj9hL8cQJCSCjXscK</code> (shared twice) returned <strong>404 Not Found</strong> on Google Drive — if you share an updated link, it can be added immediately.
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h2>Subjects &amp; Study Tracks</h2>
+          <p>Jump straight into any foldable book shelf or launch its 25-question chapter quizzes.</p>
+        </div>
+        <button class="btn btn-soft btn-sm" id="launchMockBtn">🎯 Mixed Full Mock (25 Qs)</button>
+      </div>
+
+      <div class="subjects-grid" id="homeSubjectsGrid"></div>
+    </section>
+
+    <!-- ==================== LEARN (FOLDABLE BOOKS) VIEW ==================== -->
+    <section class="view" id="view-learn">
+      <div class="section-head">
+        <div>
+          <h2>Foldable Books Library</h2>
+          <p>Tap any 3D book cover to unfold its chapters and open PDFs inline or directly in Google Drive.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" id="expandAllBooks">Unfold All</button>
+          <button class="btn btn-outline btn-sm" id="collapseAllBooks">Fold All</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="bookSearch" placeholder="Search PDFs in English or Tamil (e.g., குப்தர்கள், Constitution, Budget)..." />
+        </div>
+        <select id="stdFilter" class="filter-select" aria-label="Filter by standard">
+          <option value="all">All Classes / Tags</option>
+          <option value="6th">6th Std</option>
+          <option value="7th">7th Std</option>
+          <option value="8th">8th Std</option>
+          <option value="9th">9th Std</option>
+          <option value="10th">10th Std</option>
+          <option value="11th">11th Std</option>
+          <option value="12th">12th Std</option>
+          <option value="Old Book">Old Books</option>
+          <option value="CA">Current Affairs / Ranks</option>
+        </select>
+      </div>
+
+      <div class="subject-chips" id="learnSubjectChips"></div>
+
+      <div class="books-shelf" id="booksShelf"></div>
+    </section>
+
+    <!-- ==================== QUIZ HUB & PLAYER VIEW ==================== -->
+    <section class="view" id="view-quiz">
+      <!-- Quiz Selection Hub -->
+      <div id="quizHub">
+        <div class="section-head">
+          <div>
+            <h2>Chapter-Wise MCQ Quiz Books (25 Questions Each)</h2>
+            <p>Unfold any subject just like your library books to pick any class or sub-chapter — 25 most-wanted exam MCQs per chapter.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-soft btn-sm" id="retryWrongBtn">🔁 Wrong Answers (<span id="wrongCount">0</span>)</button>
+            <button class="btn btn-outline btn-sm" id="practiceBookmarksBtn">⭐ Saved (<span id="bookmarkCount">0</span>)</button>
+          </div>
+        </div>
+
+        <div class="quiz-mode-bar">
+          <label><input type="radio" name="quizMode" value="learn" checked /> <span id="lblModeLearn">Instant Feedback Mode (shows answer &amp; explanation right away)</span></label>
+          <label><input type="radio" name="quizMode" value="exam" /> <span id="lblModeExam">Exam Mode (score &amp; review at the end)</span></label>
+          <label style="margin-left:auto;"><input type="checkbox" id="shuffleToggle" checked /> <span id="lblShuffle">Shuffle questions</span></label>
+          <div style="display:inline-flex; align-items:center; gap:6px;">
+            <span style="font-size:0.84rem; font-weight:700; color:var(--text-soft);" id="lblQuizLang">Language:</span>
+            <div class="lang-toggle" role="group" aria-label="Quiz language">
+              <button class="lang-btn active" data-lang="en">EN</button>
+              <button class="lang-btn" data-lang="ta">தமிழ்</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="books-shelf" id="quizCardsGrid" style="margin-bottom:22px;"></div>
+
+        <div class="subject-card" style="--card-accent: #1d4ed8; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between;">
+          <div>
+            <h3 style="margin-bottom:4px;">🎯 TNPSC Group 4 Mixed Mock Test</h3>
+            <p>Randomly picks 25 questions across all 34 chapters (including the bonus Most Expected AI Exam Picks).</p>
+          </div>
+          <button class="btn btn-primary" id="startMockQuizBtn">Start 25-Q Mixed Mock →</button>
+        </div>
+      </div>
+
+      <!-- Active One-by-One Quiz Player -->
+      <div id="quizPlayer" class="quiz-player" style="display:none;">
+        <div class="quiz-topbar">
+          <button class="btn btn-outline btn-sm" id="exitQuizBtn">← Back to Quizzes</button>
+          <div style="font-weight:800; font-size:0.95rem;" id="quizActiveTitle">Quiz</div>
+          <div class="quiz-timer" id="quizTimer">⏱ 00:00</div>
+        </div>
+
+        <div class="quiz-progress-wrap">
+          <div class="quiz-progress-meta">
+            <span id="quizProgressText">Question 1 of 20</span>
+            <span id="quizAnsweredCount">0 answered</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="quizProgressBar" style="width: 5%; background: var(--primary);"></div>
+          </div>
+        </div>
+
+        <div class="question-card" id="questionCard">
+          <div class="question-badges">
+            <span class="pill" id="qSubtopic">Subtopic</span>
+            <span class="diff-pill diff-Easy" id="qDifficulty">Easy</span>
+            <button class="bookmark-btn" id="qBookmarkBtn">☆ Save</button>
+          </div>
+          <h3 class="question-text" id="qText">Question text goes here</h3>
+          <div class="options-list" id="qOptions"></div>
+          <div class="explanation-box" id="qExplanation" style="display:none;">
+            <strong>💡 Explanation</strong>
+            <span id="qExplanationText"></span>
+          </div>
+        </div>
+
+        <div class="quiz-nav-footer">
+          <button class="btn btn-outline" id="prevQBtn">← Previous</button>
+          <div style="display:flex; gap:10px;">
+            <button class="btn btn-primary" id="nextQBtn">Next →</button>
+            <button class="btn btn-primary" id="finishQuizBtn" style="display:none; background: var(--success);">Finish &amp; View Score ✓</button>
+          </div>
+        </div>
+
+        <div class="q-palette">
+          <div class="q-palette-title">Question Navigator (tap any number to jump)</div>
+          <div class="q-dots" id="qDots"></div>
+        </div>
+      </div>
+
+      <!-- Quiz Result View -->
+      <div id="quizResults" class="quiz-player" style="display:none;">
+        <div class="result-card">
+          <div class="score-ring" id="scoreRing">
+            <div class="score-ring-inner">
+              <strong id="resultPercent">0%</strong>
+              <span id="resultScoreText">0 / 20</span>
+            </div>
+          </div>
+          <h2 id="resultHeading" style="margin: 0 0 6px;">Great Effort!</h2>
+          <p id="resultMessage" style="margin: 0; color: var(--text-soft);"></p>
+
+          <div class="result-stats">
+            <div class="r-stat"><strong id="rCorrect" style="color:var(--success);">0</strong><span>Correct</span></div>
+            <div class="r-stat"><strong id="rWrong" style="color:var(--danger);">0</strong><span>Wrong</span></div>
+            <div class="r-stat"><strong id="rSkipped" style="color:var(--amber);">0</strong><span>Skipped</span></div>
+            <div class="r-stat"><strong id="rTime">00:00</strong><span>Time Taken</span></div>
+          </div>
+
+          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+            <button class="btn btn-primary" id="retakeQuizBtn">↻ Retake Quiz</button>
+            <button class="btn btn-outline" id="backToHubBtn">All Quizzes</button>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <div>
+            <h2>Answer Review &amp; Explanations</h2>
+            <p>Check every question below to reinforce weak concepts.</p>
+          </div>
+        </div>
+        <div class="review-list" id="reviewList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PROGRESS VIEW ==================== -->
+    <section class="view" id="view-progress">
+      <div class="section-head">
+        <div>
+          <h2>Your Preparation Progress</h2>
+          <p>Saved automatically in your browser (local storage) on this device.</p>
+        </div>
+        <button class="btn btn-outline btn-sm" id="resetProgressBtn">Reset Progress</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-tile"><div class="val" id="stReadCount">0</div><div class="lbl">PDFs Completed</div></div>
+        <div class="stat-tile"><div class="val" id="stQuizzesTaken">0</div><div class="lbl">Quizzes Completed</div></div>
+        <div class="stat-tile"><div class="val" id="stAvgScore">0%</div><div class="lbl">Average Quiz Score</div></div>
+        <div class="stat-tile"><div class="val" id="stBookmarks">0</div><div class="lbl">Bookmarked MCQs</div></div>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h2>Recent Quiz Attempts</h2>
+          <p>History of your completed topic tests and mock exams.</p>
+        </div>
+      </div>
+
+      <div class="history-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Quiz Topic</th>
+              <th>Score</th>
+              <th>Accuracy</th>
+              <th>Time</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="historyTableBody">
+            <tr><td colspan="5" style="text-align:center; color:var(--text-soft); padding:28px;">No quizzes completed yet. Take your first 25-question chapter quiz!</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+    <button class="mobile-nav-btn active" data-nav="home"><span class="nav-icon">🏠</span><span>Home</span></button>
+    <button class="mobile-nav-btn" data-nav="learn"><span class="nav-icon">📖</span><span>Books</span></button>
+    <button class="mobile-nav-btn" data-nav="quiz"><span class="nav-icon">📝</span><span>Quizzes</span></button>
+    <button class="mobile-nav-btn" data-nav="progress"><span class="nav-icon">📊</span><span>Progress</span></button>
+  </nav>
+
+  <!-- 3D Foldable Book PDF / Image Reader Modal -->
+  <div class="modal-backdrop" id="pdfModal" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
+    <div class="book-stage" id="bookStage">
+      <div class="pdf-modal">
+        <div class="pdf-modal-header">
+          <div class="pdf-modal-title">
+            <strong id="pdfModalTitle">Document Viewer</strong>
+            <span id="pdfModalSub">Google Drive Preview</span>
+          </div>
+          <div class="pdf-modal-actions">
+            <button class="btn btn-primary btn-sm" id="modeFlipBtn" title="3D Flip Book Mode">📖 <span class="btn-text-hide">Flip Book</span></button>
+            <button class="btn btn-outline btn-sm" id="modePdfBtn" title="Original Google Drive PDF">📄 <span class="btn-text-hide">Drive PDF</span></button>
+            <label class="btn btn-soft btn-sm" title="Load a downloaded PDF into the 3D Flip Book" style="cursor:pointer;">
+              📂 <span class="btn-text-hide">Load PDF</span>
+              <input type="file" id="localPdfInput" accept="application/pdf" hidden />
+            </label>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" id="pdfOpenExternalBtn">↗ <span class="btn-text-hide">Drive</span></a>
+            <button class="btn btn-outline btn-sm" id="pdfMarkReadModalBtn">✓ <span class="btn-text-hide">Mark Read</span></button>
+            <button class="icon-btn" id="pdfCloseBtn" aria-label="Close viewer">✕</button>
+          </div>
+        </div>
+
+        <div class="book-spread" id="bookSpread">
+          <!-- True 3D Page-Turning Flip Book View -->
+          <div class="flipbook-stage" id="flipbookStage">
+            <button class="flip-nav-btn flip-prev" id="flipPrevBtn" aria-label="Previous page">‹</button>
+            <div class="flipbook-book" id="flipbookBook">
+              <div class="flip-spine" aria-hidden="true"></div>
+              <div class="flip-page flip-left-page" id="flipLeftPage"></div>
+              <div class="flip-page flip-right-page" id="flipRightPage"></div>
+              <div class="flip-turn-sheet" id="flipTurnSheet" aria-hidden="true">
+                <div class="flip-turn-face flip-turn-front" id="flipTurnFront"></div>
+                <div class="flip-turn-face flip-turn-back" id="flipTurnBack"></div>
+              </div>
+            </div>
+            <button class="flip-nav-btn flip-next" id="flipNextBtn" aria-label="Next page">›</button>
+            <div class="flip-controls-bar">
+              <span id="flipPageIndicator">Page 1–2 of 10</span>
+              <span class="flip-hint" id="flipStatusHint">Click page edges or use ← / → arrow keys to turn pages</span>
+            </div>
+          </div>
+
+          <!-- Original Google Drive PDF Embed View (toggled via Drive PDF button) -->
+          <div class="pdf-frame-wrap" id="drivePdfWrap" style="display:none; grid-column: 1 / -1;">
+            <iframe id="pdfIframe" title="PDF Reader" allow="autoplay"></iframe>
+          </div>
+        </div>
+
+        <div class="pdf-fallback-tip" id="readerTip">
+          Tip: Flip through built-in study pages &amp; Q&amp;A flashcards right here, or click <strong>📂 Load PDF</strong> to turn <strong>any downloaded Drive PDF</strong> into a real page-by-page 3D Flip Book!
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Data Scripts (loaded directly so app works over both http:// and file://) -->
+  <script src="data/books.js"></script>
+  <script src="data/quiz-geography.js"></script>
+  <script src="data/quiz-polity.js"></script>
+  <script src="data/quiz-inm.js"></script>
+  <script src="data/quiz-economics.js"></script>
+  <script src="data/quiz-history.js"></script>
+  <script src="data/quiz-unit5.js"></script>
+  <script src="data/quiz-unit6.js"></script>
+  <script src="data/quiz-expected.js"></script>
+  <script src="data/quiz-tamil-questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
