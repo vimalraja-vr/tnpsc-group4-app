@@ -5,13 +5,41 @@
 
 (function () {
   const STORAGE_KEY = 'tnpsc_g4_state_v1';
+  const ACTIVE_QUIZ_KEY = 'tnpsc_g4_active_quiz_v1';
   const BOOKS = window.TNPSC_BOOKS || [];
   const QUIZZES = window.TNPSC_QUIZZES || {};
+
+  function saveActiveQuiz() {
+    try {
+      if (!quizSession) {
+        localStorage.removeItem(ACTIVE_QUIZ_KEY);
+      } else {
+        localStorage.setItem(ACTIVE_QUIZ_KEY, JSON.stringify(quizSession));
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }
+
+  function loadActiveQuiz() {
+    try {
+      const raw = localStorage.getItem(ACTIVE_QUIZ_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.questions) && parsed.questions.length > 0) {
+        return parsed;
+      }
+    } catch {
+      // ignore
+    }
+    return null;
+  }
 
   // ---- Persistent State ----
   const defaultState = {
     theme: 'light',
     lang: 'en',          // 'en' | 'ta'
+    lastView: 'home',    // restored on refresh
     readPdfs: {},        // { fileId: true }
     bookmarks: {},       // { questionId: true }
     wrongBank: {},       // { questionId: true }
@@ -235,8 +263,16 @@
   });
 
   // ---- Navigation ----
-  function navigate(viewName) {
+  function navigate(viewName, skipHash) {
+    const valid = ['home', 'learn', 'quiz', 'progress'];
+    if (!valid.includes(viewName)) viewName = 'home';
     currentView = viewName;
+    state.lastView = viewName;
+    saveState();
+    if (!skipHash) {
+      try { history.replaceState(null, '', `#${viewName}`); } catch {}
+    }
+
     $$('.view').forEach((v) => v.classList.toggle('active', v.id === `view-${viewName}`));
     $$('[data-nav]').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.nav === viewName);
@@ -246,8 +282,16 @@
     if (viewName === 'home') renderHome();
     if (viewName === 'learn') renderLearn();
     if (viewName === 'quiz') {
-      if (!quizSession) showQuizHub();
-      renderQuizHub();
+      if (quizSession) {
+        $('#quizHub').style.display = 'none';
+        $('#quizResults').style.display = 'none';
+        $('#quizPlayer').style.display = 'block';
+        $('#quizActiveTitle').textContent = quizSession.title;
+        renderCurrentQuestion();
+      } else {
+        showQuizHub();
+        renderQuizHub();
+      }
     }
     if (viewName === 'progress') renderProgress();
   }
@@ -937,6 +981,7 @@
   function showQuizHub() {
     stopTimer();
     quizSession = null;
+    saveActiveQuiz();
     $('#quizHub').style.display = 'block';
     $('#quizPlayer').style.display = 'none';
     $('#quizResults').style.display = 'none';
@@ -1057,6 +1102,7 @@
     $('#quizResults').style.display = 'none';
     $('#quizPlayer').style.display = 'block';
     $('#quizActiveTitle').textContent = title;
+    saveActiveQuiz();
     startTimer();
     renderCurrentQuestion();
   }
@@ -1104,11 +1150,13 @@
   // ---- Timer ----
   function startTimer() {
     stopTimer();
-    $('#quizTimer').textContent = '⏱ 00:00';
+    const startSec = quizSession ? (quizSession.seconds || 0) : 0;
+    $('#quizTimer').textContent = `⏱ ${formatTime(startSec)}`;
     timerInterval = setInterval(() => {
       if (!quizSession) return;
       quizSession.seconds += 1;
       $('#quizTimer').textContent = `⏱ ${formatTime(quizSession.seconds)}`;
+      if (quizSession.seconds % 5 === 0) saveActiveQuiz();
     }, 1000);
   }
 
@@ -1497,6 +1545,7 @@
           }
           saveState();
         }
+        saveActiveQuiz();
         renderCurrentQuestion();
       });
     });
@@ -1534,6 +1583,7 @@
     dots.querySelectorAll('[data-jump]').forEach((d) => {
       d.addEventListener('click', () => {
         quizSession.currentIdx = Number(d.dataset.jump);
+        saveActiveQuiz();
         renderCurrentQuestion();
       });
     });
@@ -1552,12 +1602,14 @@
   $('#prevQBtn').addEventListener('click', () => {
     if (!quizSession || quizSession.currentIdx === 0) return;
     quizSession.currentIdx -= 1;
+    saveActiveQuiz();
     renderCurrentQuestion();
   });
 
   $('#nextQBtn').addEventListener('click', () => {
     if (!quizSession || quizSession.currentIdx >= quizSession.questions.length - 1) return;
     quizSession.currentIdx += 1;
+    saveActiveQuiz();
     renderCurrentQuestion();
   });
 
@@ -1608,6 +1660,7 @@
     });
     state.history = state.history.slice(0, 30);
     saveState();
+    localStorage.removeItem(ACTIVE_QUIZ_KEY); // quiz completed — clear resume state
 
     // Render Results
     $('#quizPlayer').style.display = 'none';
@@ -1728,7 +1781,26 @@
     showToast('Progress cleared.');
   });
 
-  // ---- Init ----
+  // ---- Init (restore active view & in-progress quiz across refresh!) ----
   applyTheme(state.theme);
+  const savedQuiz = loadActiveQuiz();
+  const hashView = (location.hash || '').replace('#', '');
+  const initialView = ['home', 'learn', 'quiz', 'progress'].includes(hashView)
+    ? hashView
+    : (['home', 'learn', 'quiz', 'progress'].includes(state.lastView) ? state.lastView : 'home');
+
+  if (savedQuiz) {
+    quizSession = savedQuiz;
+    startTimer();
+  }
   applyLanguage(state.lang || 'en');
+  navigate(savedQuiz && initialView === 'quiz' ? 'quiz' : initialView, true);
+
+  if (savedQuiz && initialView === 'quiz') {
+    showToast(
+      state.lang === 'ta'
+        ? `தேர்வு வினா ${savedQuiz.currentIdx + 1}-இலிருந்து தொடரப்பட்டது ✓`
+        : `Resumed your quiz at Question ${savedQuiz.currentIdx + 1} ✓`
+    );
+  }
 })();
