@@ -1119,8 +1119,8 @@
     }
   }
 
-  // ---- Cached Free Bilingual Tamil Translator (EN -> TA) ----
-  const TA_CACHE_KEY = 'tnpsc_g4_ta_cache_v1';
+  // ---- Reliable Cached Bilingual Tamil Translator (EN -> TA) ----
+  const TA_CACHE_KEY = 'tnpsc_g4_ta_cache_v2';
   let taCache = {};
   try {
     taCache = JSON.parse(localStorage.getItem(TA_CACHE_KEY) || '{}');
@@ -1129,6 +1129,79 @@
   }
   let taReqToken = 0;
 
+  // Instant zero-latency glossary for common TNPSC proper nouns & short codes
+  const TA_GLOSSARY = {
+    'chennai': 'சென்னை',
+    'madurai': 'மதுரை',
+    'coimbatore': 'கோயம்புத்தூர்',
+    'tiruppur': 'திருப்பூர்',
+    'trichy': 'திருச்சி',
+    'tiruchirappalli': 'திருச்சிராப்பள்ளி',
+    'salem': 'சேலம்',
+    'erode': 'ஈரோடு',
+    'vellore': 'வேலூர்',
+    'thanjavur': 'தஞ்சாவூர்',
+    'kanyakumari': 'கன்னியாகுமரி',
+    'thoothukudi': 'தூத்துக்குடி',
+    'tirunelveli': 'திருநெல்வேலி',
+    'kanchipuram': 'காஞ்சிபுரம்',
+    'kancheepuram': 'காஞ்சிபுரம்',
+    'dindigul': 'திண்டுக்கல்',
+    'karur': 'கரூர்',
+    'namakkal': 'நாமக்கல்',
+    'hosur': 'ஓசூர்',
+    'sivakasi': 'சிவகாசி',
+    'nilgiris': 'நீலகிரி',
+    'ooty': 'ஊட்டி',
+    'doddabetta': 'தொட்டபெட்டா',
+    'anaimudi': 'ஆனைமுடி',
+    'mahendragiri': 'மகேந்திரகிரி',
+    'velliangiri': 'வெள்ளியங்கிரி',
+    'delhi': 'டெல்லி',
+    'new delhi': 'புது டெல்லி',
+    'mumbai': 'மும்பை',
+    'kolkata': 'கொல்கத்தா',
+    'bengaluru': 'பெங்களூரு',
+    'hyderabad': 'ஹைதராபாத்',
+    'pune': 'புனே',
+    'jaipur': 'ஜெய்ப்பூர்',
+    'agra': 'ஆக்ரா',
+    'india': 'இந்தியா',
+    'tamil nadu': 'தமிழ்நாடு',
+    'kerala': 'கேரளா',
+    'karnataka': 'கர்நாடகா',
+    'andhra pradesh': 'ஆந்திரப் பிரதேசம்',
+    'bihar': 'பீகார்',
+    'gujarat': 'குஜராத்',
+    'maharashtra': 'மகாராஷ்டிரா',
+    'rajasthan': 'ராஜஸ்தான்',
+    'punjab': 'பஞ்சாப்',
+    'odisha': 'ஒடிசா',
+    'assam': 'அசாம்',
+    'west bengal': 'மேற்கு வங்காளம்',
+    'goa': 'கோவா',
+    'usa': 'அமெரிக்கா (USA)',
+    'uk': 'இங்கிலாந்து (UK)',
+    'ireland': 'அயர்லாந்து',
+    'canada': 'கனடா',
+    'china': 'சீனா',
+    'japan': 'ஜப்பான்',
+    'russia': 'ரஷ்யா',
+    'france': 'பிரான்ஸ்',
+    'switzerland': 'சுவிட்சர்லாந்து',
+    'rbi': 'இந்திய ரிசர்வ் வங்கி (RBI)',
+    'sbi': 'பாரத ஸ்டேட் வங்கி (SBI)',
+    'gst': 'சரக்கு மற்றும் சேவை வரி (GST)',
+    'sebi': 'செபி (SEBI)',
+    'nabard': 'நபார்டு (NABARD)',
+    'wto': 'உலக வர்த்தக அமைப்பு (WTO)',
+    'imf': 'சர்வதேச நாணய நிதியம் (IMF)',
+    'undp': 'UNDP',
+    'un': 'ஐக்கிய நாடுகள் சபை (UN)',
+    'isro': 'இஸ்ரோ (ISRO)',
+    'niti aayog': 'நிதி ஆயோக்'
+  };
+
   function hasTamilScript(text) {
     return /[\u0B80-\u0BFF]/.test(text || '');
   }
@@ -1136,8 +1209,8 @@
   function saveTaCache() {
     try {
       const keys = Object.keys(taCache);
-      if (keys.length > 1500) {
-        keys.slice(0, keys.length - 1200).forEach((k) => delete taCache[k]);
+      if (keys.length > 2500) {
+        keys.slice(0, keys.length - 2000).forEach((k) => delete taCache[k]);
       }
       localStorage.setItem(TA_CACHE_KEY, JSON.stringify(taCache));
     } catch {
@@ -1145,26 +1218,127 @@
     }
   }
 
+  function checkGlossary(clean) {
+    const lower = clean.toLowerCase();
+    if (TA_GLOSSARY[lower]) return TA_GLOSSARY[lower];
+    // National Highway pattern: NH-7, NH-44, etc.
+    const nhMatch = clean.match(/^NH[-\s]?(\d+[A-Z]?)$/i);
+    if (nhMatch) return `தேசிய நெடுஞ்சாலை-${nhMatch[1]}`;
+    // Article pattern: Article 32, Articles 5–11
+    const artMatch = clean.match(/^Articles?\s+(.+)$/i);
+    if (artMatch) return `சரத்து ${artMatch[1]}`;
+    // Pure numbers/years/percentages need no API hit
+    if (/^[\d.,%₹$°′′–\-\s/]+$/.test(clean)) return clean;
+    return null;
+  }
+
+  async function googleTranslateEnToTa(text) {
+    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ta&dt=t&q=${encodeURIComponent(text)}`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('GTX failed ' + res.status);
+    const data = await res.json();
+    if (Array.isArray(data) && Array.isArray(data[0])) {
+      return data[0].map((part) => part[0] || '').join('').trim();
+    }
+    throw new Error('Unexpected GTX response');
+  }
+
+  async function myMemoryTranslateEnToTa(text) {
+    const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=en|ta`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('MyMemory failed ' + res.status);
+    const data = await res.json();
+    const t = data && data.responseData && data.responseData.translatedText;
+    if (t && !/MYMEMORY WARNING/i.test(t)) return t.trim();
+    throw new Error('MyMemory empty');
+  }
+
   async function translateEnToTa(text) {
     if (!text || hasTamilScript(text)) return null;
     const clean = text.trim();
     if (!clean) return null;
+
+    // 1. Glossary / Pattern instant match
+    const g = checkGlossary(clean);
+    if (g !== null) return g;
+
+    // 2. LocalStorage cache
     if (taCache[clean]) return taCache[clean];
+
+    // 3. Google Translate GTX (fast, accurate, high quota)
     try {
-      const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(clean)}&langpair=en|ta`;
-      const res = await fetch(url);
-      if (!res.ok) return null;
-      const data = await res.json();
-      const translated = data && data.responseData && data.responseData.translatedText;
-      if (translated && translated.toLowerCase() !== clean.toLowerCase()) {
-        taCache[clean] = translated;
+      const t = await googleTranslateEnToTa(clean);
+      if (t) {
+        taCache[clean] = t;
         saveTaCache();
-        return translated;
+        return t;
       }
     } catch {
-      // offline or rate limited
+      // fall through to MyMemory
+    }
+
+    // 4. Fallback: MyMemory API
+    try {
+      const t = await myMemoryTranslateEnToTa(clean);
+      if (t) {
+        taCache[clean] = t;
+        saveTaCache();
+        return t;
+      }
+    } catch {
+      // ignore if both offline
     }
     return null;
+  }
+
+  // Batch-translate question + 4 options in ONE single request (no rate-limit bursts!)
+  async function translateBatchEnToTa(items) {
+    const results = new Array(items.length).fill(null);
+    const missingIdx = [];
+    const missingTexts = [];
+
+    items.forEach((raw, i) => {
+      if (!raw || hasTamilScript(raw)) return;
+      const clean = raw.trim();
+      const g = checkGlossary(clean);
+      if (g !== null) {
+        results[i] = g;
+      } else if (taCache[clean]) {
+        results[i] = taCache[clean];
+      } else {
+        missingIdx.push(i);
+        missingTexts.push(clean);
+      }
+    });
+
+    if (missingTexts.length === 0) return results;
+
+    // Try single batched Google GTX call separated by newline delimiter
+    try {
+      const joined = missingTexts.join('\n@@\n');
+      const translatedJoined = await googleTranslateEnToTa(joined);
+      const parts = translatedJoined.split(/\s*@@\s*/);
+      if (parts.length === missingTexts.length) {
+        parts.forEach((t, k) => {
+          const val = (t || '').trim();
+          if (val) {
+            taCache[missingTexts[k]] = val;
+            results[missingIdx[k]] = val;
+          }
+        });
+        saveTaCache();
+        return results;
+      }
+    } catch {
+      // fall back to per-item sequential calls below
+    }
+
+    // Safe sequential fallback so we never trigger burst rate limits (Option A never drops!)
+    for (let k = 0; k < missingTexts.length; k++) {
+      const val = await translateEnToTa(missingTexts[k]);
+      results[missingIdx[k]] = val;
+    }
+    return results;
   }
 
   async function applyBilingualTamilOverlay(q, hasAnswered, mode) {
@@ -1178,7 +1352,6 @@
 
     if (state.lang !== 'ta' || hasTamilScript(q.q)) return;
 
-    // Show subtle loading indicator
     const qTextEl = $('#qText');
     const status = document.createElement('div');
     status.id = 'qTaStatus';
@@ -1186,10 +1359,8 @@
     status.textContent = '🌐 தமிழ் மொழிபெயர்ப்பு ஏற்றப்படுகிறது...';
     qTextEl.parentNode.insertBefore(status, qTextEl.nextSibling);
 
-    const [taQ, ...taOpts] = await Promise.all([
-      translateEnToTa(q.q),
-      ...q.options.map((opt) => translateEnToTa(opt))
-    ]);
+    const batch = await translateBatchEnToTa([q.q, ...q.options]);
+    const [taQ, ...taOpts] = batch;
 
     if (myToken !== taReqToken || !quizSession) return;
     status.remove();
@@ -1205,10 +1376,13 @@
     const optContents = $$('#qOptions .option-content');
     taOpts.forEach((tOpt, idx) => {
       if (tOpt && optContents[idx] && !optContents[idx].querySelector('.opt-ta-sub')) {
-        const span = document.createElement('span');
-        span.className = 'opt-ta-sub';
-        span.textContent = tOpt;
-        optContents[idx].appendChild(span);
+        // Don't duplicate identical pure numbers/symbols
+        if (tOpt.trim() !== q.options[idx].trim()) {
+          const span = document.createElement('span');
+          span.className = 'opt-ta-sub';
+          span.textContent = tOpt;
+          optContents[idx].appendChild(span);
+        }
       }
     });
 
