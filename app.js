@@ -394,8 +394,11 @@
                 <div class="pdf-title">${item.title}</div>
               </div>
               <div class="pdf-actions">
-                <button class="btn btn-primary btn-sm" data-preview="${item.id}" data-title="${item.title.replace(/"/g, '&quot;')}" data-sub="${book.title} • ${ch.title.replace(/"/g, '&quot;')}" data-url="${driveViewUrl}" data-book-id="${book.id}" data-chapter-id="${ch.id}">
-                  ${tr('unfoldPdfBtn')}
+                <button class="btn btn-primary btn-sm" data-preview-mode="drive" data-preview="${item.id}" data-title="${item.title.replace(/"/g, '&quot;')}" data-sub="${book.title} • ${ch.title.replace(/"/g, '&quot;')}" data-url="${driveViewUrl}" data-book-id="${book.id}" data-chapter-id="${ch.id}">
+                  ${tr('readPdfBtn')}
+                </button>
+                <button class="btn btn-soft btn-sm" data-preview-mode="flip" data-preview="${item.id}" data-title="${item.title.replace(/"/g, '&quot;')}" data-sub="${book.title} • ${ch.title.replace(/"/g, '&quot;')}" data-url="${driveViewUrl}" data-book-id="${book.id}" data-chapter-id="${ch.id}">
+                  ${tr('flipBookBtn')}
                 </button>
                 <a class="btn btn-outline btn-sm" href="${driveViewUrl}" target="_blank" rel="noopener noreferrer">${tr('openDriveBtn')}</a>
                 <button class="mark-read-btn ${isRead ? 'active' : ''}" data-toggle-read="${item.id}" title="${isRead ? 'Completed' : 'Mark as read'}">
@@ -496,7 +499,7 @@
 
     shelf.querySelectorAll('[data-preview]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        openPdfModal(btn.dataset.preview, btn.dataset.title, btn.dataset.sub, btn.dataset.url, btn.dataset.bookId, btn.dataset.chapterId);
+        openPdfModal(btn.dataset.preview, btn.dataset.title, btn.dataset.sub, btn.dataset.url, btn.dataset.bookId, btn.dataset.chapterId, btn.dataset.previewMode || 'drive');
       });
     });
 
@@ -767,7 +770,7 @@
     $('#modePdfBtn').className = isFlip ? 'btn btn-outline btn-sm' : 'btn btn-primary btn-sm';
   }
 
-  function openPdfModal(fileId, title, sub, externalUrl, bookId, chapterId) {
+  function openPdfModal(fileId, title, sub, externalUrl, bookId, chapterId, initialMode = 'drive') {
     currentModalFileId = fileId;
     currentReaderBookId = bookId || null;
     currentReaderChapterId = chapterId || null;
@@ -784,44 +787,52 @@
     $('#pdfIframe').src = `https://drive.google.com/file/d/${fileId}/preview`;
     updateModalReadBtn();
 
-    // Immediately show loading placeholder spread inside 3D Flip Book
-    flipPages = [
-      { type: 'loading', num: 1, total: 1 },
-      { type: 'loading', num: 2, total: 2 }
-    ];
-    flipSpreadIdx = 0;
-    $('#flipStatusHint').textContent = 'Downloading original PDF from Google Drive...';
-    setReaderMode('flip');
-    renderFlipSpread();
+    // Open directly in requested mode (default: 'drive' Read PDF; second option: 'flip' Flip Book)
+    const startInFlip = initialMode === 'flip';
+    setReaderMode(startInFlip ? 'flip' : 'drive');
 
     $('#pdfModal').classList.add('open');
     document.body.style.overflow = 'hidden';
 
-    // Try auto-loading original Drive PDF via local server proxy (when running on http://localhost)
-    const isHttp = location.protocol === 'http:' || location.protocol === 'https:';
-    if (isHttp && !title.toLowerCase().includes('(png)') && !title.toLowerCase().includes('image')) {
-      fetch(`/pdf?id=${encodeURIComponent(fileId)}`)
-        .then((res) => {
-          if (!res.ok) throw new Error('Proxy returned ' + res.status);
-          return res.arrayBuffer();
-        })
-        .then((buf) => {
-          if (myToken !== pdfLoadToken) return;
-          return renderPdfDocIntoFlipBook(buf, title, true);
-        })
-        .catch(() => {
-          if (myToken !== pdfLoadToken) return;
-          // Graceful fallback to flashcards + hint to switch to Drive PDF
-          flipPages = buildChapterFlipPages(book, chapter, title, sub);
-          flipSpreadIdx = 0;
-          $('#flipStatusHint').textContent = 'Preview notes ready • Click 📄 Drive PDF or 📂 Load PDF for original file';
-          renderFlipSpread();
-        });
+    if (startInFlip) {
+      // Immediately show loading placeholder spread inside 3D Flip Book
+      flipPages = [
+        { type: 'loading', num: 1, total: 1 },
+        { type: 'loading', num: 2, total: 2 }
+      ];
+      flipSpreadIdx = 0;
+      $('#flipStatusHint').textContent = 'Downloading original PDF from Google Drive...';
+      renderFlipSpread();
+
+      const isHttp = location.protocol === 'http:' || location.protocol === 'https:';
+      if (isHttp && !title.toLowerCase().includes('(png)') && !title.toLowerCase().includes('image')) {
+        fetch(`/pdf?id=${encodeURIComponent(fileId)}`)
+          .then((res) => {
+            if (!res.ok) throw new Error('Proxy returned ' + res.status);
+            return res.arrayBuffer();
+          })
+          .then((buf) => {
+            if (myToken !== pdfLoadToken) return;
+            return renderPdfDocIntoFlipBook(buf, title, true);
+          })
+          .catch(() => {
+            if (myToken !== pdfLoadToken) return;
+            flipPages = buildChapterFlipPages(book, chapter, title, sub);
+            flipSpreadIdx = 0;
+            $('#flipStatusHint').textContent = 'Preview notes ready • Click 📄 Read PDF or 📂 Load PDF for original file';
+            renderFlipSpread();
+          });
+      } else {
+        flipPages = buildChapterFlipPages(book, chapter, title, sub);
+        flipSpreadIdx = 0;
+        $('#flipStatusHint').textContent = 'Click 📄 Read PDF to view original image/PDF';
+        renderFlipSpread();
+      }
     } else {
+      // Pre-build flashcards in case user clicks Flip Book tab inside modal
       flipPages = buildChapterFlipPages(book, chapter, title, sub);
       flipSpreadIdx = 0;
-      $('#flipStatusHint').textContent = 'Click 📄 Drive PDF to view original image/PDF';
-      renderFlipSpread();
+      $('#flipStatusHint').textContent = 'Click page edges or use ← / → keys to flip';
     }
   }
 
@@ -846,7 +857,10 @@
   $('#flipNextBtn').addEventListener('click', () => turnFlipPage(1));
   $('#flipLeftPage').addEventListener('click', () => turnFlipPage(-1));
   $('#flipRightPage').addEventListener('click', () => turnFlipPage(1));
-  $('#modeFlipBtn').addEventListener('click', () => setReaderMode('flip'));
+  $('#modeFlipBtn').addEventListener('click', () => {
+    setReaderMode('flip');
+    renderFlipSpread();
+  });
   $('#modePdfBtn').addEventListener('click', () => setReaderMode('drive'));
 
   // Keyboard arrows for turning pages inside Flip Book
