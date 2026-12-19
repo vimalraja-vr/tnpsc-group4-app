@@ -1105,6 +1105,115 @@
     }
   }
 
+  // ---- Cached Free Bilingual Tamil Translator (EN -> TA) ----
+  const TA_CACHE_KEY = 'tnpsc_g4_ta_cache_v1';
+  let taCache = {};
+  try {
+    taCache = JSON.parse(localStorage.getItem(TA_CACHE_KEY) || '{}');
+  } catch {
+    taCache = {};
+  }
+  let taReqToken = 0;
+
+  function hasTamilScript(text) {
+    return /[\u0B80-\u0BFF]/.test(text || '');
+  }
+
+  function saveTaCache() {
+    try {
+      const keys = Object.keys(taCache);
+      if (keys.length > 1500) {
+        keys.slice(0, keys.length - 1200).forEach((k) => delete taCache[k]);
+      }
+      localStorage.setItem(TA_CACHE_KEY, JSON.stringify(taCache));
+    } catch {
+      // ignore quota errors
+    }
+  }
+
+  async function translateEnToTa(text) {
+    if (!text || hasTamilScript(text)) return null;
+    const clean = text.trim();
+    if (!clean) return null;
+    if (taCache[clean]) return taCache[clean];
+    try {
+      const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(clean)}&langpair=en|ta`;
+      const res = await fetch(url);
+      if (!res.ok) return null;
+      const data = await res.json();
+      const translated = data && data.responseData && data.responseData.translatedText;
+      if (translated && translated.toLowerCase() !== clean.toLowerCase()) {
+        taCache[clean] = translated;
+        saveTaCache();
+        return translated;
+      }
+    } catch {
+      // offline or rate limited
+    }
+    return null;
+  }
+
+  async function applyBilingualTamilOverlay(q, hasAnswered, mode) {
+    const myToken = ++taReqToken;
+    const oldBox = document.getElementById('qTaBox');
+    if (oldBox) oldBox.remove();
+    const oldStatus = document.getElementById('qTaStatus');
+    if (oldStatus) oldStatus.remove();
+    const oldExpTa = document.getElementById('expTaSub');
+    if (oldExpTa) oldExpTa.remove();
+
+    if (state.lang !== 'ta' || hasTamilScript(q.q)) return;
+
+    // Show subtle loading indicator
+    const qTextEl = $('#qText');
+    const status = document.createElement('div');
+    status.id = 'qTaStatus';
+    status.className = 'q-ta-status';
+    status.textContent = '🌐 தமிழ் மொழிபெயர்ப்பு ஏற்றப்படுகிறது...';
+    qTextEl.parentNode.insertBefore(status, qTextEl.nextSibling);
+
+    const [taQ, ...taOpts] = await Promise.all([
+      translateEnToTa(q.q),
+      ...q.options.map((opt) => translateEnToTa(opt))
+    ]);
+
+    if (myToken !== taReqToken || !quizSession) return;
+    status.remove();
+
+    if (taQ) {
+      const box = document.createElement('div');
+      box.id = 'qTaBox';
+      box.className = 'q-ta-box';
+      box.textContent = taQ;
+      qTextEl.parentNode.insertBefore(box, qTextEl.nextSibling);
+    }
+
+    const optContents = $$('#qOptions .option-content');
+    taOpts.forEach((tOpt, idx) => {
+      if (tOpt && optContents[idx] && !optContents[idx].querySelector('.opt-ta-sub')) {
+        const span = document.createElement('span');
+        span.className = 'opt-ta-sub';
+        span.textContent = tOpt;
+        optContents[idx].appendChild(span);
+      }
+    });
+
+    if (mode === 'learn' && hasAnswered && q.explanation) {
+      const taExp = await translateEnToTa(q.explanation);
+      if (myToken !== taReqToken) return;
+      if (taExp) {
+        const expEl = $('#qExplanationText');
+        if (expEl && !document.getElementById('expTaSub')) {
+          const eSpan = document.createElement('span');
+          eSpan.id = 'expTaSub';
+          eSpan.className = 'exp-ta-sub';
+          eSpan.textContent = `தமிழ் விளக்கம்: ${taExp}`;
+          expEl.parentNode.appendChild(eSpan);
+        }
+      }
+    }
+  }
+
   // ---- Render One-by-One Question ----
   function renderCurrentQuestion() {
     if (!quizSession) return;
@@ -1146,7 +1255,7 @@
       return `
         <button class="${cls}" data-opt="${idx}" ${disabled}>
           <span class="option-key">${letters[idx]}</span>
-          <span>${opt}</span>
+          <span class="option-content"><span>${opt}</span></span>
         </button>
       `;
     }).join('');
@@ -1174,6 +1283,9 @@
     } else {
       expBox.style.display = 'none';
     }
+
+    // Trigger live cached bilingual Tamil translation when Tamil mode is active!
+    applyBilingualTamilOverlay(q, hasAnswered, mode);
 
     // Nav buttons
     $('#prevQBtn').disabled = currentIdx === 0;
