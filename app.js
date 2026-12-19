@@ -1120,14 +1120,32 @@
   }
 
   // ---- Reliable Cached Bilingual Tamil Translator (EN -> TA) ----
-  const TA_CACHE_KEY = 'tnpsc_g4_ta_cache_v2';
+  const TA_CACHE_KEY = 'tnpsc_g4_ta_cache_v3';
   let taCache = {};
   try {
-    taCache = JSON.parse(localStorage.getItem(TA_CACHE_KEY) || '{}');
+    const rawCache = JSON.parse(localStorage.getItem(TA_CACHE_KEY) || '{}');
+    // Purge any corrupted non-Tamil Indic entries (Telugu, Kannada, Malayalam, Hindi, etc.)
+    Object.keys(rawCache).forEach((k) => {
+      if (!/[\u0900-\u0B7F\u0C00-\u0D7F]/.test(rawCache[k] || '')) {
+        taCache[k] = rawCache[k];
+      }
+    });
   } catch {
     taCache = {};
   }
   let taReqToken = 0;
+
+  function hasWrongIndicScript(text) {
+    // Reject Devanagari/Bengali/Gurmukhi/Gujarati/Oriya (0900–0B7F) & Telugu/Kannada/Malayalam (0C00–0D7F)
+    // Tamil Unicode block is 0B80–0BFF (ALLOWED)
+    return /[\u0900-\u0B7F\u0C00-\u0D7F]/.test(text || '');
+  }
+
+  function isValidTamilTranslation(text) {
+    if (!text) return false;
+    if (hasWrongIndicScript(text)) return false;
+    return hasTamilScript(text);
+  }
 
   // Instant zero-latency glossary for common TNPSC proper nouns & short codes
   const TA_GLOSSARY = {
@@ -1199,7 +1217,19 @@
     'undp': 'UNDP',
     'un': 'ஐக்கிய நாடுகள் சபை (UN)',
     'isro': 'இஸ்ரோ (ISRO)',
-    'niti aayog': 'நிதி ஆயோக்'
+    'niti aayog': 'நிதி ஆயோக்',
+    'speaker': 'சபாநாயகர்',
+    'speaker of lok sabha': 'மக்களவை சபாநாயகர்',
+    'governor': 'ஆளுநர்',
+    'chief minister': 'முதலமைச்சர்',
+    'prime minister': 'பிரதமர்',
+    'president of india': 'இந்தியக் குடியரசுத் தலைவர்',
+    'chandragupta i': 'முதலாம் சந்திரகுப்தர்',
+    'chandragupta ii': 'இரண்டாம் சந்திரகுப்தர்',
+    'rajaraja chola i': 'முதலாம் இராஜராஜ சோழன்',
+    'rajendra chola i': 'முதலாம் இராஜேந்திர சோழன்',
+    'force': 'விசை',
+    'what is the si unit of force?': 'விசையின் (Force) SI அலகு என்ன?'
   };
 
   function hasTamilScript(text) {
@@ -1268,7 +1298,7 @@
     // 3. Google Translate GTX (fast, accurate, high quota)
     try {
       const t = await googleTranslateEnToTa(clean);
-      if (t) {
+      if (t && !hasWrongIndicScript(t)) {
         taCache[clean] = t;
         saveTaCache();
         return t;
@@ -1277,10 +1307,10 @@
       // fall through to MyMemory
     }
 
-    // 4. Fallback: MyMemory API
+    // 4. Fallback: MyMemory API (strictly rejecting non-Tamil Indic scripts!)
     try {
       const t = await myMemoryTranslateEnToTa(clean);
-      if (t) {
+      if (t && isValidTamilTranslation(t)) {
         taCache[clean] = t;
         saveTaCache();
         return t;
@@ -1319,14 +1349,21 @@
       const translatedJoined = await googleTranslateEnToTa(joined);
       const parts = translatedJoined.split(/\s*@@\s*/);
       if (parts.length === missingTexts.length) {
+        const retryList = [];
         parts.forEach((t, k) => {
           const val = (t || '').trim();
-          if (val) {
+          if (val && !hasWrongIndicScript(val)) {
             taCache[missingTexts[k]] = val;
             results[missingIdx[k]] = val;
+          } else {
+            // Re-translate any dropped or non-Tamil Indic item individually!
+            retryList.push(k);
           }
         });
         saveTaCache();
+        for (const k of retryList) {
+          results[missingIdx[k]] = await translateEnToTa(missingTexts[k]);
+        }
         return results;
       }
     } catch {
